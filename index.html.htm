@@ -1,0 +1,1980 @@
+<Plan>
+
+Build
+a single self-contained `/app/index.html` for **Sahadi** baby
+products store:
+
+-
+Dark theme with blush pink + mint pastel accents on near-black
+
+-
+Distinctive fonts: Instrument Serif (display) + Geist (body) via
+Google Fonts
+
+-
+Sections: sticky nav, hero, About Us, gallery grid (6 items,
+CSS-gradient placeholders with baby SVG icons), contact form (visual
+only), footer
+
+-
+Mobile responsive (CSS Grid + media queries)
+
+-
+Subtle motion: hover transitions, entrance fade-ins
+
+-
+No external assets beyond Google Fonts — pure HTML/CSS
+
+</Plan>
+
+Action:
+file_editor create /app/index.html --file-text "<!DOCTYPE
+html>
+
+<html
+lang=\"en\">
+
+<head>
+
+<meta
+charset=\"UTF-8\" />
+
+<meta
+name=\"viewport\" content=\"width=device-width,
+initial-scale=1.0\" />
+
+<title>Sahadi
+— Thoughtfully made for tiny humans</title>
+
+<link
+rel=\"preconnect\" href=\"https://fonts.googleapis.com\">
+
+<link
+rel=\"preconnect\" href=\"https://fonts.gstatic.com\"
+crossorigin>
+
+<link
+href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap\"
+rel=\"stylesheet\">
+
+<style>
+
+ /*
+---------- Reset & tokens ---------- */
+
+ *,
+*::before, *::after { box-sizing: border-box; margin: 0; padding: 0;
+}
+
+
+
+
+
+ :root
+{
+
+   --bg:
+       #0e0d10;
+
+   --bg-soft:
+  #16151a;
+
+   --surface:
+  #1c1a20;
+
+   --line:
+     #2a2730;
+
+   --text:
+     #ece8e3;
+
+   --text-mute:
+#9a93a0;
+
+   --blush:
+    #f3b5c0;
+
+   --mint:
+     #b6e4d2;
+
+   --cream:
+    #f6efe6;
+
+   --serif:
+    'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+
+   --sans:
+     'Geist', ui-sans-serif, system-ui, sans-serif;
+
+   --maxw:
+     1240px;
+
+   --radius:
+   18px;
+
+   --ease:
+     cubic-bezier(.2,.7,.2,1);
+
+ }
+
+
+
+
+
+ html
+{ scroll-behavior: smooth; }
+
+
+
+
+
+ body
+{
+
+   background:
+var(--bg);
+
+   color:
+var(--text);
+
+   font-family:
+var(--sans);
+
+   font-weight:
+400;
+
+   line-height:
+1.55;
+
+   -webkit-font-smoothing:
+antialiased;
+
+   overflow-x:
+hidden;
+
+   /*
+subtle film grain */
+
+   background-image:
+
+     radial-gradient(1200px
+600px at 80% -10%, rgba(243,181,192,.08), transparent 60%),
+
+     radial-gradient(900px
+500px at -10% 30%, rgba(182,228,210,.06), transparent 60%);
+
+ }
+
+
+
+
+
+ ::selection
+{ background: var(--blush); color: #1a1820; }
+
+
+
+
+
+ a
+{ color: inherit; text-decoration: none; }
+
+ img
+{ max-width: 100%; display: block; }
+
+ button,
+input, textarea { font: inherit; color: inherit; }
+
+
+
+
+
+ .wrap
+{ max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+
+
+
+
+ /*
+---------- Navigation ---------- */
+
+ .nav
+{
+
+   position:
+sticky; top: 0; z-index: 50;
+
+   backdrop-filter:
+blur(18px);
+
+   -webkit-backdrop-filter:
+blur(18px);
+
+   background:
+rgba(14,13,16,0.6);
+
+   border-bottom:
+1px solid rgba(255,255,255,0.04);
+
+ }
+
+ .nav-inner
+{
+
+   display:
+flex; align-items: center; justify-content: space-between;
+
+   padding:
+18px 28px; max-width: var(--maxw); margin: 0 auto;
+
+ }
+
+ .brand
+{
+
+   font-family:
+var(--serif);
+
+   font-size:
+28px; letter-spacing: 0.5px;
+
+   display:
+inline-flex; align-items: center; gap: 10px;
+
+ }
+
+ .brand-dot
+{
+
+   width:
+9px; height: 9px; border-radius: 50%;
+
+   background:
+var(--blush);
+
+   box-shadow:
+0 0 14px var(--blush);
+
+ }
+
+ .nav-links
+{ display: flex; gap: 34px; }
+
+ .nav-links
+a {
+
+   font-size:
+14px; color: var(--text-mute);
+
+   transition:
+color .25s var(--ease);
+
+   position:
+relative;
+
+ }
+
+ .nav-links
+a::after {
+
+   content:
+''; position: absolute; bottom: -6px; left: 0;
+
+   height:
+1px; width: 0; background: var(--blush);
+
+   transition:
+width .35s var(--ease);
+
+ }
+
+ .nav-links
+a:hover { color: var(--text); }
+
+ .nav-links
+a:hover::after { width: 100%; }
+
+ .nav-cta
+{
+
+   padding:
+10px 18px; border-radius: 999px;
+
+   background:
+var(--cream); color: #1a1820;
+
+   font-size:
+13px; font-weight: 500;
+
+   transition:
+transform .25s var(--ease), background .25s var(--ease);
+
+ }
+
+ .nav-cta:hover
+{ transform: translateY(-1px); background: var(--blush); }
+
+ @media
+(max-width: 720px) { .nav-links { display: none; } }
+
+
+
+
+
+ /*
+---------- Hero ---------- */
+
+ .hero
+{
+
+   position:
+relative;
+
+   padding:
+110px 0 90px;
+
+   overflow:
+hidden;
+
+ }
+
+ .hero-eyebrow
+{
+
+   display:
+inline-flex; align-items: center; gap: 10px;
+
+   padding:
+7px 14px; border: 1px solid var(--line);
+
+   border-radius:
+999px; font-size: 12px; color: var(--text-mute);
+
+   letter-spacing:
+0.6px; text-transform: uppercase;
+
+   animation:
+fadeUp .8s var(--ease) both;
+
+ }
+
+ .pulse
+{
+
+   width:
+6px; height: 6px; border-radius: 50%; background: var(--mint);
+
+   box-shadow:
+0 0 10px var(--mint);
+
+ }
+
+ .hero
+h1 {
+
+   font-family:
+var(--serif);
+
+   font-weight:
+400;
+
+   font-size:
+clamp(48px, 8vw, 104px);
+
+   line-height:
+0.98;
+
+   letter-spacing:
+-0.02em;
+
+   margin:
+22px 0 24px;
+
+   max-width:
+14ch;
+
+   animation:
+fadeUp 1s .1s var(--ease) both;
+
+ }
+
+ .hero
+h1 em {
+
+   font-style:
+italic;
+
+   color:
+var(--blush);
+
+   font-weight:
+400;
+
+ }
+
+ .hero
+p.lede {
+
+   font-size:
+clamp(16px, 1.4vw, 19px);
+
+   color:
+var(--text-mute);
+
+   max-width:
+52ch;
+
+   animation:
+fadeUp 1s .2s var(--ease) both;
+
+ }
+
+ .hero-actions
+{
+
+   display:
+flex; gap: 14px; margin-top: 38px; flex-wrap: wrap;
+
+   animation:
+fadeUp 1s .3s var(--ease) both;
+
+ }
+
+ .btn
+{
+
+   display:
+inline-flex; align-items: center; gap: 10px;
+
+   padding:
+14px 24px; border-radius: 999px; font-size: 14px;
+
+   font-weight:
+500; cursor: pointer; border: 1px solid transparent;
+
+   transition:
+transform .25s var(--ease), background .25s var(--ease), color .25s
+var(--ease), border-color .25s var(--ease);
+
+ }
+
+ .btn-primary
+{ background: var(--blush); color: #1a1820; }
+
+ .btn-primary:hover
+{ transform: translateY(-2px); background: var(--cream); }
+
+ .btn-ghost
+{ border-color: var(--line); color: var(--text); }
+
+ .btn-ghost:hover
+{ border-color: var(--mint); color: var(--mint); transform:
+translateY(-2px); }
+
+ .btn
+.arrow {
+
+   transition:
+transform .3s var(--ease);
+
+ }
+
+ .btn:hover
+.arrow { transform: translateX(4px); }
+
+
+
+
+
+ /*
+big floating glyphs */
+
+ .hero-orbs
+{
+
+   position:
+absolute; inset: 0; pointer-events: none; z-index: -1;
+
+ }
+
+ .orb
+{
+
+   position:
+absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35;
+
+ }
+
+ .orb-1
+{ width: 380px; height: 380px; background: var(--blush); top: -80px;
+right: -60px; }
+
+ .orb-2
+{ width: 320px; height: 320px; background: var(--mint); bottom:
+-120px; left: -40px; opacity: 0.22; }
+
+
+
+
+
+ .hero-meta
+{
+
+   margin-top:
+80px; display: grid;
+
+   grid-template-columns:
+repeat(3, 1fr); gap: 28px;
+
+   border-top:
+1px solid var(--line); padding-top: 28px;
+
+   animation:
+fadeUp 1s .4s var(--ease) both;
+
+ }
+
+ .hero-meta
+div span:first-child {
+
+   font-family:
+var(--serif);
+
+   font-size:
+36px; color: var(--cream);
+
+   display:
+block; line-height: 1;
+
+ }
+
+ .hero-meta
+div span:last-child {
+
+   font-size:
+13px; color: var(--text-mute);
+
+   margin-top:
+8px; display: block;
+
+ }
+
+ @media
+(max-width: 640px) {
+
+   .hero-meta
+{ grid-template-columns: 1fr; gap: 20px; }
+
+ }
+
+
+
+
+
+ /*
+---------- Section heading ---------- */
+
+ .section
+{ padding: 110px 0; position: relative; }
+
+ .kicker
+{
+
+   font-size:
+12px; color: var(--blush);
+
+   letter-spacing:
+2px; text-transform: uppercase;
+
+   display:
+inline-flex; align-items: center; gap: 12px;
+
+ }
+
+ .kicker::before
+{
+
+   content:
+''; width: 28px; height: 1px; background: var(--blush);
+
+ }
+
+ .section
+h2 {
+
+   font-family:
+var(--serif);
+
+   font-weight:
+400;
+
+   font-size:
+clamp(36px, 5vw, 64px);
+
+   line-height:
+1.05;
+
+   letter-spacing:
+-0.01em;
+
+   margin:
+18px 0 22px;
+
+   max-width:
+18ch;
+
+ }
+
+ .section
+h2 em { font-style: italic; color: var(--mint); font-weight: 400; }
+
+
+
+
+
+ /*
+---------- About ---------- */
+
+ #about
+{ background: var(--bg-soft); border-top: 1px solid var(--line);
+border-bottom: 1px solid var(--line); }
+
+ .about-grid
+{
+
+   display:
+grid;
+
+   grid-template-columns:
+1.1fr 1fr; gap: 80px; align-items: start;
+
+ }
+
+ .about-grid
+p {
+
+   color:
+var(--text-mute); font-size: 16px; margin-bottom: 18px;
+
+   max-width:
+56ch;
+
+ }
+
+ .values
+{
+
+   display:
+grid; gap: 14px;
+
+   border:
+1px solid var(--line);
+
+   border-radius:
+var(--radius);
+
+   padding:
+32px;
+
+   background:
+linear-gradient(180deg, rgba(243,181,192,0.04),
+rgba(182,228,210,0.02));
+
+ }
+
+ .value
+{
+
+   display:
+flex; gap: 18px; align-items: flex-start;
+
+   padding:
+14px 0; border-bottom: 1px dashed var(--line);
+
+ }
+
+ .value:last-child
+{ border-bottom: none; }
+
+ .value-icon
+{
+
+   width:
+42px; height: 42px; border-radius: 12px;
+
+   background:
+rgba(243,181,192,0.1);
+
+   display:
+grid; place-items: center; flex-shrink: 0;
+
+   color:
+var(--blush);
+
+ }
+
+ .value:nth-child(2)
+.value-icon { background: rgba(182,228,210,0.1); color: var(--mint);
+}
+
+ .value:nth-child(3)
+.value-icon { background: rgba(246,239,230,0.08); color:
+var(--cream); }
+
+ .value
+h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+
+ .value
+p { font-size: 13.5px; color: var(--text-mute); margin: 0; }
+
+
+
+
+
+ @media
+(max-width: 880px) {
+
+   .about-grid
+{ grid-template-columns: 1fr; gap: 40px; }
+
+ }
+
+
+
+
+
+ /*
+---------- Gallery ---------- */
+
+ .gallery-grid
+{
+
+   display:
+grid;
+
+   grid-template-columns:
+repeat(3, 1fr);
+
+   grid-auto-rows:
+260px;
+
+   gap:
+18px;
+
+   margin-top:
+56px;
+
+ }
+
+ .tile
+{
+
+   position:
+relative; overflow: hidden;
+
+   border-radius:
+var(--radius);
+
+   border:
+1px solid var(--line);
+
+   transition:
+transform .4s var(--ease), border-color .4s var(--ease);
+
+   cursor:
+pointer;
+
+ }
+
+ .tile:hover
+{ transform: translateY(-4px); border-color: var(--blush); }
+
+
+
+
+
+ .tile-art
+{
+
+   position:
+absolute; inset: 0;
+
+   display:
+grid; place-items: center;
+
+ }
+
+ .tile-art
+svg { width: 64px; height: 64px; opacity: 0.85; transition: transform
+.5s var(--ease); }
+
+ .tile:hover
+.tile-art svg { transform: scale(1.12) rotate(-3deg); }
+
+
+
+
+
+ .tile-meta
+{
+
+   position:
+absolute; left: 22px; right: 22px; bottom: 18px;
+
+   display:
+flex; justify-content: space-between; align-items: end;
+
+   color:
+#1a1820;
+
+   font-size:
+13px;
+
+ }
+
+ .tile-meta
+.tag {
+
+   font-family:
+var(--serif); font-size: 22px; font-style: italic;
+
+ }
+
+ .tile-meta
+.price {
+
+   font-weight:
+500; opacity: 0.7;
+
+ }
+
+
+
+
+
+ .t1
+{ background: linear-gradient(135deg, #f3b5c0, #f7d4d6); }
+
+ .t2
+{ background: linear-gradient(135deg, #b6e4d2, #d8f0e4); grid-column:
+span 2; }
+
+ .t3
+{ background: linear-gradient(135deg, #efe4d4, #f6efe6); }
+
+ .t4
+{ background: linear-gradient(135deg, #d8c5e0, #e9dceb); }
+
+ .t5
+{ background: linear-gradient(135deg, #f3b5c0, #efc7b8); }
+
+ .t6
+{ background: linear-gradient(135deg, #b6e4d2, #f6efe6); grid-column:
+span 2; }
+
+
+
+
+
+ @media
+(max-width: 880px) {
+
+   .gallery-grid
+{ grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; }
+
+   .t2,
+.t6 { grid-column: span 2; }
+
+ }
+
+ @media
+(max-width: 520px) {
+
+   .gallery-grid
+{ grid-template-columns: 1fr; grid-auto-rows: 200px; }
+
+   .t2,
+.t6 { grid-column: span 1; }
+
+ }
+
+
+
+
+
+ /*
+---------- Contact ---------- */
+
+ #contact
+{
+
+   background:
+
+     radial-gradient(800px
+400px at 90% 20%, rgba(243,181,192,0.08), transparent 60%),
+
+     radial-gradient(700px
+400px at 10% 90%, rgba(182,228,210,0.06), transparent 60%),
+
+     var(--bg);
+
+   border-top:
+1px solid var(--line);
+
+ }
+
+ .contact-grid
+{
+
+   display:
+grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items:
+start;
+
+ }
+
+ .contact-info
+p { color: var(--text-mute); margin-bottom: 28px; max-width: 44ch; }
+
+ .contact-list
+{ list-style: none; }
+
+ .contact-list
+li {
+
+   display:
+flex; gap: 14px; padding: 18px 0;
+
+   border-top:
+1px solid var(--line); color: var(--text-mute);
+
+   font-size:
+14px;
+
+ }
+
+ .contact-list
+li:last-child { border-bottom: 1px solid var(--line); }
+
+ .contact-list
+strong {
+
+   display:
+block; color: var(--text); font-weight: 500;
+
+   margin-bottom:
+4px; font-size: 13px;
+
+ }
+
+
+
+
+
+ form.contact-form
+{
+
+   background:
+var(--surface);
+
+   border:
+1px solid var(--line);
+
+   border-radius:
+var(--radius);
+
+   padding:
+38px;
+
+   display:
+grid; gap: 20px;
+
+ }
+
+ .field
+{ display: grid; gap: 8px; }
+
+ .field
+label {
+
+   font-size:
+12px; color: var(--text-mute);
+
+   letter-spacing:
+1px; text-transform: uppercase;
+
+ }
+
+ .field
+input, .field textarea, .field select {
+
+   background:
+transparent;
+
+   border:
+none; border-bottom: 1px solid var(--line);
+
+   padding:
+10px 0;
+
+   font-size:
+15px; color: var(--text);
+
+   outline:
+none;
+
+   transition:
+border-color .3s var(--ease);
+
+ }
+
+ .field
+input:focus, .field textarea:focus, .field select:focus {
+
+   border-color:
+var(--blush);
+
+ }
+
+ .field
+textarea { resize: vertical; min-height: 100px; }
+
+ .field-row
+{ display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+ .submit
+{
+
+   margin-top:
+8px; justify-self: start;
+
+ }
+
+
+
+
+
+ @media
+(max-width: 880px) {
+
+   .contact-grid
+{ grid-template-columns: 1fr; gap: 40px; }
+
+   .field-row
+{ grid-template-columns: 1fr; }
+
+   form.contact-form
+{ padding: 28px; }
+
+ }
+
+
+
+
+
+ /*
+---------- Footer ---------- */
+
+ footer
+{
+
+   border-top:
+1px solid var(--line);
+
+   padding:
+40px 0 50px;
+
+   color:
+var(--text-mute);
+
+   font-size:
+13px;
+
+ }
+
+ .foot
+{
+
+   display:
+flex; justify-content: space-between; align-items: center; flex-wrap:
+wrap; gap: 18px;
+
+ }
+
+ .foot
+.brand { font-size: 22px; }
+
+ .foot
+a:hover { color: var(--blush); }
+
+
+
+
+
+ /*
+---------- Animations ---------- */
+
+ @keyframes
+fadeUp {
+
+   from
+{ opacity: 0; transform: translateY(24px); }
+
+   to
+  { opacity: 1; transform: translateY(0); }
+
+ }
+
+</style>
+
+</head>
+
+<body>
+
+
+
+
+
+<!--
+---------- Navigation ---------- -->
+
+<header
+class=\"nav\" data-testid=\"site-nav\">
+
+ <div
+class=\"nav-inner\">
+
+   <a
+href=\"#top\" class=\"brand\"
+data-testid=\"brand-logo\">
+
+     <span
+class=\"brand-dot\"></span>
+
+     Sahadi
+
+   </a>
+
+   <nav
+class=\"nav-links\" data-testid=\"nav-links\">
+
+     <a
+href=\"#about\" data-testid=\"nav-about\">About</a>
+
+     <a
+href=\"#gallery\" data-testid=\"nav-gallery\">Gallery</a>
+
+     <a
+href=\"#contact\" data-testid=\"nav-contact\">Contact</a>
+
+   </nav>
+
+   <a
+href=\"#contact\" class=\"nav-cta\"
+data-testid=\"nav-cta\">Shop now →</a>
+
+ </div>
+
+</header>
+
+
+
+
+
+<!--
+---------- Hero ---------- -->
+
+<section
+id=\"top\" class=\"hero\">
+
+ <div
+class=\"hero-orbs\">
+
+   <div
+class=\"orb orb-1\"></div>
+
+   <div
+class=\"orb orb-2\"></div>
+
+ </div>
+
+ <div
+class=\"wrap\">
+
+   <span
+class=\"hero-eyebrow\" data-testid=\"hero-eyebrow\">
+
+     <span
+class=\"pulse\"></span> New Spring Collection
+
+   </span>
+
+   <h1
+data-testid=\"hero-headline\">
+
+     Tiny
+humans,<br>
+
+     <em>thoughtfully</em>
+cared for.
+
+   </h1>
+
+   <p
+class=\"lede\" data-testid=\"hero-tagline\">
+
+     Sahadi
+crafts soft, considered essentials for the first thousand days —
+
+     gentle
+on little ones, kind to the planet, designed to be loved long after
+they're outgrown.
+
+   </p>
+
+   <div
+class=\"hero-actions\">
+
+     <a
+href=\"#gallery\" class=\"btn btn-primary\"
+data-testid=\"hero-cta-shop\">
+
+       Browse
+the collection
+
+       <span
+class=\"arrow\">→</span>
+
+     </a>
+
+     <a
+href=\"#about\" class=\"btn btn-ghost\"
+data-testid=\"hero-cta-about\">Our story</a>
+
+   </div>
+
+   <div
+class=\"hero-meta\">
+
+     <div><span>2019</span><span>Born
+in a quiet nursery</span></div>
+
+     <div><span>120+</span><span>Carefully
+made products</span></div>
+
+     <div><span>OEKO-TEX®</span><span>Certified
+safe materials</span></div>
+
+   </div>
+
+ </div>
+
+</section>
+
+
+
+
+
+<!--
+---------- About Us ---------- -->
+
+<section
+id=\"about\" class=\"section\">
+
+ <div
+class=\"wrap about-grid\">
+
+   <div>
+
+     <span
+class=\"kicker\">About Sahadi</span>
+
+     <h2>A
+studio devoted to <em>the smallest details</em> that
+matter most.</h2>
+
+     <p
+data-testid=\"about-paragraph-1\">
+
+       Sahadi
+was founded by parents, for parents — a small studio that believes
+baby essentials
+
+       should
+feel as soft as a lullaby and last as long as the memories they're
+tied to. Every
+
+       piece
+is made in limited batches, using organic cotton, plant-dyed linens,
+and FSC-certified woods.
+
+     </p>
+
+     <p
+data-testid=\"about-paragraph-2\">
+
+       We
+obsess over the small things: the tag that won't itch, the seam that
+won't chafe, the wood
+
+       that
+won't splinter. Because when it comes to your little one, the small
+things are everything.
+
+     </p>
+
+   </div>
+
+
+
+
+
+   <div
+class=\"values\" data-testid=\"values-card\">
+
+     <div
+class=\"value\">
+
+       <div
+class=\"value-icon\">
+
+         <svg
+viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"
+fill=\"none\" stroke=\"currentColor\"
+stroke-width=\"1.6\" stroke-linecap=\"round\"
+stroke-linejoin=\"round\">
+
+           <path
+d=\"M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7
+10-7 10z\"/>
+
+         </svg>
+
+       </div>
+
+       <div>
+
+         <h4>Made
+with love</h4>
+
+         <p>Hand-finished
+in small batches by a tiny team that treats every order like a
+gift.</p>
+
+       </div>
+
+     </div>
+
+     <div
+class=\"value\">
+
+       <div
+class=\"value-icon\">
+
+         <svg
+viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"
+fill=\"none\" stroke=\"currentColor\"
+stroke-width=\"1.6\" stroke-linecap=\"round\"
+stroke-linejoin=\"round\">
+
+           <path
+d=\"M12 2v4M12 18v4M2 12h4M18 12h4\"/>
+
+           <circle
+cx=\"12\" cy=\"12\" r=\"4\"/>
+
+         </svg>
+
+       </div>
+
+       <div>
+
+         <h4>Naturally
+gentle</h4>
+
+         <p>Organic
+cotton, plant dyes, untreated wood. Nothing your baby couldn't safely
+chew on.</p>
+
+       </div>
+
+     </div>
+
+     <div
+class=\"value\">
+
+       <div
+class=\"value-icon\">
+
+         <svg
+viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"
+fill=\"none\" stroke=\"currentColor\"
+stroke-width=\"1.6\" stroke-linecap=\"round\"
+stroke-linejoin=\"round\">
+
+           <path
+d=\"M3 12c3-6 15-6 18 0\"/>
+
+           <path
+d=\"M3 12c3 6 15 6 18 0\"/>
+
+           <circle
+cx=\"12\" cy=\"12\" r=\"2\"/>
+
+         </svg>
+
+       </div>
+
+       <div>
+
+         <h4>Built
+to outlast</h4>
+
+         <p>Designed
+as heirlooms — to be passed from sibling to sibling and stored, not
+tossed.</p>
+
+       </div>
+
+     </div>
+
+   </div>
+
+ </div>
+
+</section>
+
+
+
+
+
+<!--
+---------- Gallery ---------- -->
+
+<section
+id=\"gallery\" class=\"section\">
+
+ <div
+class=\"wrap\">
+
+   <span
+class=\"kicker\">The Collection</span>
+
+   <h2>Quiet
+pieces, <em>made to be lived in.</em></h2>
+
+
+
+
+
+   <div
+class=\"gallery-grid\" data-testid=\"gallery-grid\">
+
+
+
+
+
+     <!--
+Tile 1 -->
+
+     <article
+class=\"tile t1\" data-testid=\"gallery-item-1\">
+
+       <div
+class=\"tile-art\">
+
+         <svg
+viewBox=\"0 0 64 64\" fill=\"none\"
+stroke=\"#1a1820\" stroke-width=\"1.4\"
+stroke-linecap=\"round\" stroke-linejoin=\"round\">
+
+           <path
+d=\"M22 14h20v6H22z\"/>
+
+           <path
+d=\"M24 20l-2 30a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4l-2-30\"/>
+
+           <path
+d=\"M28 30v14M36 30v14\"/>
+
+         </svg>
+
+       </div>
+
+       <div
+class=\"tile-meta\">
+
+         <span
+class=\"tag\">Bottle Set</span>
+
+         <span
+class=\"price\">€32</span>
+
+       </div>
+
+     </article>
+
+
+
+
+
+     <!--
+Tile 2 (wide) -->
+
+     <article
+class=\"tile t2\" data-testid=\"gallery-item-2\">
+
+       <div
+class=\"tile-art\">
+
+         <svg
+viewBox=\"0 0 64 64\" fill=\"none\"
+stroke=\"#1a1820\" stroke-width=\"1.4\"
+stroke-linecap=\"round\" stroke-linejoin=\"round\">
+
+           <circle
+cx=\"32\" cy=\"28\" r=\"14\"/>
+
+           <circle
+cx=\"22\" cy=\"20\" r=\"4\"/>
+
+           <circle
+cx=\"42\" cy=\"20\" r=\"4\"/>
+
+           <path
+d=\"M27 30c1.5 2 8 2 10 0\"/>
+
+           <path
+d=\"M22 42v8M42 42v8M27 50h10\"/>
+
+         </svg>
+
+       </div>
+
+       <div
+class=\"tile-meta\">
+
+         <span
+class=\"tag\">Plush Companion</span>
+
+         <span
+class=\"price\">€48</span>
+
+       </div>
+
+     </article>
+
+
+
+
+
+     <!--
+Tile 3 -->
+
+     <article
+class=\"tile t3\" data-testid=\"gallery-item-3\">
+
+       <div
+class=\"tile-art\">
+
+         <svg
+viewBox=\"0 0 64 64\" fill=\"none\"
+stroke=\"#1a1820\" stroke-width=\"1.4\"
+stroke-linecap=\"round\" stroke-linejoin=\"round\">
+
+           <path
+d=\"M14 26c0-8 8-14 18-14s18 6 18 14v6c0 6-6 12-18
+12s-18-6-18-12v-6z\"/>
+
+           <circle
+cx=\"24\" cy=\"28\" r=\"2\"/>
+
+           <circle
+cx=\"40\" cy=\"28\" r=\"2\"/>
+
+           <path
+d=\"M28 36c2 1.5 6 1.5 8 0\"/>
+
+         </svg>
+
+       </div>
+
+       <div
+class=\"tile-meta\">
+
+         <span
+class=\"tag\">Linen Bonnet</span>
+
+         <span
+class=\"price\">€24</span>
+
+       </div>
+
+     </article>
+
+
+
+
+
+     <!--
+Tile 4 -->
+
+     <article
+class=\"tile t4\" data-testid=\"gallery-item-4\">
+
+       <div
+class=\"tile-art\">
+
+         <svg
+viewBox=\"0 0 64 64\" fill=\"none\"
+stroke=\"#1a1820\" stroke-width=\"1.4\"
+stroke-linecap=\"round\" stroke-linejoin=\"round\">
+
+           <path
+d=\"M16 22h32l-4 28a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z\"/>
+
+           <path
+d=\"M22 22V14a10 10 0 0 1 20 0v8\"/>
+
+         </svg>
+
+       </div>
+
+       <div
+class=\"tile-meta\">
+
+         <span
+class=\"tag\">Wooden Cup</span>
+
+         <span
+class=\"price\">€18</span>
+
+       </div>
+
+     </article>
+
+
+
+
+
+     <!--
+Tile 5 -->
+
+     <article
+class=\"tile t5\" data-testid=\"gallery-item-5\">
+
+       <div
+class=\"tile-art\">
+
+         <svg
+viewBox=\"0 0 64 64\" fill=\"none\"
+stroke=\"#1a1820\" stroke-width=\"1.4\"
+stroke-linecap=\"round\" stroke-linejoin=\"round\">
+
+           <circle
+cx=\"32\" cy=\"22\" r=\"10\"/>
+
+           <path
+d=\"M22 22l-10 10 6 6 10-10\"/>
+
+           <circle
+cx=\"32\" cy=\"22\" r=\"3\"/>
+
+         </svg>
+
+       </div>
+
+       <div
+class=\"tile-meta\">
+
+         <span
+class=\"tag\">Pacifier</span>
+
+         <span
+class=\"price\">€14</span>
+
+       </div>
+
+     </article>
+
+
+
+
+
+     <!--
+Tile 6 (wide) -->
+
+     <article
+class=\"tile t6\" data-testid=\"gallery-item-6\">
+
+       <div
+class=\"tile-art\">
+
+         <svg
+viewBox=\"0 0 64 64\" fill=\"none\"
+stroke=\"#1a1820\" stroke-width=\"1.4\"
+stroke-linecap=\"round\" stroke-linejoin=\"round\">
+
+           <path
+d=\"M10 38c4-8 14-12 22-12s18 4 22 12\"/>
+
+           <path
+d=\"M10 38v8h44v-8\"/>
+
+           <circle
+cx=\"20\" cy=\"50\" r=\"4\"/>
+
+           <circle
+cx=\"44\" cy=\"50\" r=\"4\"/>
+
+           <path
+d=\"M28 26v-8M36 26v-8\"/>
+
+         </svg>
+
+       </div>
+
+       <div
+class=\"tile-meta\">
+
+         <span
+class=\"tag\">Heirloom Stroller</span>
+
+         <span
+class=\"price\">€420</span>
+
+       </div>
+
+     </article>
+
+
+
+
+
+   </div>
+
+ </div>
+
+</section>
+
+
+
+
+
+<!--
+---------- Contact ---------- -->
+
+<section
+id=\"contact\" class=\"section\">
+
+ <div
+class=\"wrap contact-grid\">
+
+   <div
+class=\"contact-info\">
+
+     <span
+class=\"kicker\">Say hello</span>
+
+     <h2>We'd
+love to <em>hear from you.</em></h2>
+
+     <p>
+
+       Questions
+about a product, a custom request, or just want to chat about
+parenting?
+
+       Drop
+us a note — we read every message and respond within two working
+days.
+
+     </p>
+
+     <ul
+class=\"contact-list\" data-testid=\"contact-list\">
+
+       <li>
+
+         <div>
+
+           <strong>Studio</strong>
+
+           14
+Rue des Petits Pas, Paris 75011
+
+         </div>
+
+       </li>
+
+       <li>
+
+         <div>
+
+           <strong>Email</strong>
+
+           hello@sahadi.studio
+
+         </div>
+
+       </li>
+
+       <li>
+
+         <div>
+
+           <strong>Hours</strong>
+
+           Tuesday
+— Saturday, 10am to 6pm
+
+         </div>
+
+       </li>
+
+     </ul>
+
+   </div>
+
+
+
+
+
+   <form
+class=\"contact-form\" data-testid=\"contact-form\"
+onsubmit=\"event.preventDefault();
+this.querySelector('button').textContent='Thank you — message
+received ✿';\">
+
+     <div
+class=\"field-row\">
+
+       <div
+class=\"field\">
+
+         <label
+for=\"name\">Your name</label>
+
+         <input
+id=\"name\" type=\"text\" placeholder=\"Jane
+Doe\" data-testid=\"contact-name\" required>
+
+       </div>
+
+       <div
+class=\"field\">
+
+         <label
+for=\"email\">Email</label>
+
+         <input
+id=\"email\" type=\"email\"
+placeholder=\"jane@example.com\"
+data-testid=\"contact-email\" required>
+
+       </div>
+
+     </div>
+
+     <div
+class=\"field\">
+
+       <label
+for=\"topic\">I'm writing about</label>
+
+       <select
+id=\"topic\" data-testid=\"contact-topic\">
+
+         <option>A
+product question</option>
+
+         <option>A
+custom order</option>
+
+         <option>Wholesale
+enquiry</option>
+
+         <option>Something
+else</option>
+
+       </select>
+
+     </div>
+
+     <div
+class=\"field\">
+
+       <label
+for=\"message\">Message</label>
+
+       <textarea
+id=\"message\" placeholder=\"Tell us a little about
+what you have in mind...\" data-testid=\"contact-message\"
+required></textarea>
+
+     </div>
+
+     <button
+type=\"submit\" class=\"btn btn-primary submit\"
+data-testid=\"contact-submit\">
+
+       Send
+message
+
+       <span
+class=\"arrow\">→</span>
+
+     </button>
+
+   </form>
+
+ </div>
+
+</section>
+
+
+
+
+
+<!--
+---------- Footer ---------- -->
+
+<footer>
+
+ <div
+class=\"wrap foot\">
+
+   <a
+href=\"#top\" class=\"brand\">
+
+     <span
+class=\"brand-dot\"></span>
+
+     Sahadi
+
+   </a>
+
+   <span
+data-testid=\"footer-tagline\">Made slowly, in small
+batches, with love.</span>
+
+   <span
+data-testid=\"footer-copy\">© 2026 Sahadi Studio. All
+rights reserved.</span>
+
+ </div>
+
+</footer>
+
+
+
+
+
+</body>
+
+</html>
+
+"
+
+Observation:
+Create successful: /app/index.html
